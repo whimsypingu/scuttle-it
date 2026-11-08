@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
+import { makeToast } from "@/features/toast/Toast";
+
 import { scuttleFetch } from '@/lib/utils';
 
 import { DEFAULT_SETTINGS } from "@/settings/settings.constants";
@@ -50,10 +52,12 @@ export const useSettings = () => {
             return { rollbackSettings }; //return context for rollback
         },
         onError: (err, newLoopmode, context) => {
-            if (context?.rollbackSettings) {
-                queryClient.setQueryData(queryKey, context.rollbackSettings);
-            }
+            //do not revert failed loopmode changes
+            // if (context?.rollbackSettings) {
+            //     queryClient.setQueryData(queryKey, context.rollbackSettings);
+            // }
             console.log("Optimistic setLoopmode failed, rolling back.");
+            makeToast("Offline");
         },
         onSuccess: (data) => {
             queryClient.setQueryData(queryKey, data.settings); //immediately swap for the new settings
