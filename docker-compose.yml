@@ -1,19 +1,14 @@
 services:
   audio-server:
-    build: .
+    image: ghcr.io/whimsypingu/scuttle-it:latest
     restart: unless-stopped
+    user: "${PUID:-10001}:${PGID:-10001}"
     env_file:
       - path: .env
         required: false
     environment:
-      HOST: "0.0.0.0"
-      PORT: "8000"
-      ASSETS_DIR: "/app/assets"
-      DATA_DIR: "/data"
-      SQL_DIR: "/app/database/sql"
-      DIST_DIR: "/app/web-client/dist"
       WEBHOOK_URL: "${WEBHOOK_URL:-}"
     volumes:
-      - "${HOST_DATA_DIR:-/srv/scuttle/data}:/data"
+      - "${HOST_DATA_DIR:-./data}:/data"
     ports:
       - "8000:8000"
