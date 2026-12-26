@@ -1,0 +1,18 @@
+services:
+  audio-server:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+
+      ASSETS_DIR: "/app/assets"
+      DATA_DIR: "/data"
+      SQL_DIR: "/app/database/sql"
+      DIST_DIR: "/app/web-client/dist"
+    volumes:
+      - "${HOST_DATA_DIR:-/srv/scuttle/data}:/data"
+    ports:
+      - "8000:8000"
