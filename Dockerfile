@@ -63,7 +63,7 @@ COPY --from=web-builder /src/web-client/dist/ /apps/web-client/dist/
 # 5. Non-root runtime user and persistent data directory
 RUN useradd -m -u 10001 appuser \
     && mkdir -p /data \
-    && chown -R appuser:appuser /app /data
+    && chown -R appuser:appuser /apps /data
 
 USER appuser
 
