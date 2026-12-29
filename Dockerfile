@@ -33,7 +33,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     \
     BIN_DIR=/usr/local/bin \
     ASSETS_DIR=/apps/audio-server/assets \
-    SQL_DIR=/apps/audio-server/database \
+    SQL_DIR=/apps/audio-server/database/sql \
     PYTHON_BIN_PATH=/opt/venv/bin/python \
     JS_RUNTIME_BIN_PATH=/usr/local/bin/deno \
     FFMPEG_BIN_PATH=/usr/bin/ffmpeg \

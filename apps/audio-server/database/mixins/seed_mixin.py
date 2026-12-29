@@ -9,6 +9,10 @@ class SeedMixin:
         """Reads .sql files and executes it in increasing filename order"""
         sql_files = sorted(self.sql_dir.glob("*.sql"))
 
+        #loudly fail when sql files are absent during initial build
+        if not sql_files:
+            raise FileNotFoundError(f"No SQL initialization scripts found in {self.sql_dir}")
+
         try:
             async with self.session() as db:
                 for sql_file in sql_files:
