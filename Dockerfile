@@ -81,6 +81,15 @@ RUN python -m venv "${VIRTUAL_ENV}" \
     && "${VIRTUAL_ENV}/bin/pip" install -r /tmp/audio-server/requirements.txt \
     && rm -f /tmp/audio-server/requirements.txt
 
+
+# Ytdlp nightly build installation
+RUN /opt/venv/bin/python -m pip install \
+    --no-cache-dir \
+    --upgrade \
+    --pre \
+    "yt-dlp[default]"
+
+    
 # Copy source code
 COPY apps/audio-server /apps/audio-server/
 COPY --from=web-builder /src/web-client/dist/ /apps/web-client/dist/
