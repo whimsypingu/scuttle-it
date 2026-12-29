@@ -51,14 +51,6 @@ RUN apt-get update \
         unzip \
     && rm -rf /var/lib/apt/lists/*
 
-# Cloudflared
-RUN case "${TARGETARCH}" in \
-      amd64) CF_ARCH="amd64" ;; \
-      arm64) CF_ARCH="arm64" ;; \
-      *) echo "Unsupported TARGETARCH: ${TARGETARCH}" && exit 1 ;; \
-    esac \
-    && curl -fsSL "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${CF_ARCH}" -o /usr/local/bin/cloudflared \
-    && chmod +x /usr/local/bin/cloudflared
 
 # Deno
 RUN case "${TARGETARCH}" in \

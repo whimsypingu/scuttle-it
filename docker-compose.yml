@@ -12,3 +12,14 @@ services:
       - "${HOST_DATA_DIR:-./data}:/data"
     ports:
       - "8000:8000"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
+    depends_on:
+      - audio-server
