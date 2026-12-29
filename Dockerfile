@@ -94,7 +94,7 @@ COPY apps/audio-server /apps/audio-server/
 COPY --from=web-builder /src/web-client/dist/ /apps/web-client/dist/
 
 
-# Persistent data directory
+# Data directory -- this should be overwritten by a persistent data directory in docker-compose.yml
 RUN useradd -m -u 10001 appuser \
     && mkdir -p /data \
     && chown -R appuser:appuser /apps /data
