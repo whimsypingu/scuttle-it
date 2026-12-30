@@ -1,0 +1,25 @@
+services:
+  audio-server:
+    image: ghcr.io/whimsypingu/scuttle-it:latest
+    restart: unless-stopped
+    user: "${PUID:-10001}:${PGID:-10001}"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      WEBHOOK_URL: "${WEBHOOK_URL:-}"
+    volumes:
+      - "${HOST_DATA_DIR:-./data}:/data"
+    ports:
+      - "8000:8000"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
+    depends_on:
+      - audio-server
