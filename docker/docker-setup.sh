@@ -2,8 +2,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="whimsypingu/scuttle"
-BRANCH="docker"
+REPO="whimsypingu/scuttle-it"
+BRANCH="main"
 
 INSTALL_DIR="${HOME}/stacks/scuttle"
 
@@ -13,11 +13,18 @@ echo "Setting up Scuttle..."
 mkdir -p "$INSTALL_DIR"
 cd "$INSTALL_DIR"
 
-# 2. Download Docker Compose configuration from the 'docker' branch
-curl -fsSL -H \
-    "Accept: application/vnd.github.raw" \
-    https://api.github.com/repos/whimsypingu/scuttle-it/contents/docker-compose.yml?ref=docker \
-    -o docker-compose.yml
+# 2. Download Docker Compose configuration from the indicated branch
+COMPOSE_URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}/docker/docker-compose.yml"
+TEMP_FILE="${INSTALL_DIR}/docker-compose.yml.tmp"
+
+if ! curl -fsSL --retry 3 "$COMPOSE_URL" -o "$TEMP_FILE"; then
+    rm -f "$TEMP_FILE"
+    echo "Error: Failed to download Docker Compose configuration." >&2
+    echo "Please check your internet connection and try again." >&2
+    exit 1
+fi
+
+mv "$TEMP_FILE" docker-compose.yml
 
 # 3. Detect current user and group IDs
 PUID="$(id -u)"
@@ -29,7 +36,6 @@ if [[ ! -f .env ]]; then
 PUID=${PUID}
 PGID=${PGID}
 HOST_DATA_DIR=./data
-WEBHOOK_URL=
 TUNNEL_TOKEN=
 EOF
     echo "Created .env"
@@ -50,6 +56,7 @@ PGID="${PGID:-10001}"
 mkdir -p "$HOST_DATA_DIR"
 
 # 7. Set ownership
+echo "Setting permissions on '$HOST_DATA_DIR' so Scuttle can save its data..."
 sudo chown -R "${PUID}:${PGID}" "$HOST_DATA_DIR"
 
 echo ""
