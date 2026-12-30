@@ -31,24 +31,28 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DATA_DIR=/data \
     DIST_DIR=/apps/web-client/dist \
     \
-    BIN_DIR=/usr/local/bin \
     ASSETS_DIR=/apps/audio-server/assets \
     SQL_DIR=/apps/audio-server/database/sql \
     PYTHON_BIN_PATH=/opt/venv/bin/python \
+    \
+    BIN_DIR=/usr/local/bin \
     JS_RUNTIME_BIN_PATH=/usr/local/bin/deno \
-    FFMPEG_BIN_PATH=/usr/bin/ffmpeg \
-    FFPROBE_BIN_PATH=/usr/bin/ffprobe \
+    FFMPEG_BIN_PATH=/usr/local/bin/ffmpeg \
+    FFPROBE_BIN_PATH=/usr/local/bin/ffprobe \
     QR_GEN_BIN_PATH=/usr/local/bin/qr
 
 WORKDIR /apps
 
 # OS and media tools
+# symlinks ffmpeg and ffprobe from /usr/bin/ to /usr/local/bin/ to preserve BIN_DIR for yt-dlp
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
         ffmpeg \
         unzip \
+    && ln -s /usr/bin/ffmpeg /usr/local/bin/ffmpeg \
+    && ln -s /usr/bin/ffprobe /usr/local/bin/ffprobe \
     && rm -rf /var/lib/apt/lists/*
 
 

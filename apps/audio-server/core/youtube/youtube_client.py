@@ -85,7 +85,7 @@ class YouTubeClient():
             if not err:
                 logger.warning(f"Process caught with unknown exit code {process.returncode}, but stderr was empty. Might require manual whitelisting.")
             else:
-                logger.error(f"Command failed with exit code {process.returncode}. Whitelisted returncodes: {valid_returncodes}")
+                logger.error(f"Command failed with exit code {process.returncode}. Whitelisted returncodes: {valid_returncodes}.\nstderr:\n{err}")
             raise RuntimeError(f"Command failed with exit code {process.returncode}: {err}")
 
         return (out, err)
